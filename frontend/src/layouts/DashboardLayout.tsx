@@ -11,7 +11,7 @@ import { api } from "@/services/api";
 import { cn } from "@/utils/format";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Overview", icon: LayoutDashboard },
+  { to: "/overview", label: "Overview", icon: LayoutDashboard },
   { to: "/accounts", label: "Accounts", icon: Building2 },
   { to: "/transactions", label: "Transactions", icon: ArrowLeftRight },
   { to: "/analytics", label: "Spending Analytics", icon: PieChart },
@@ -67,17 +67,33 @@ export const DashboardLayout: React.FC = () => {
         )}
       >
         <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
-          <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 dark:bg-teal-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
-              CQ
+          {collapsed ? (
+            <div className="w-9 h-9 rounded-full overflow-hidden shrink-0">
+              <img
+                src="/Light_Mode.png"
+                alt="CashIQ"
+                className="block dark:hidden w-full h-full object-cover object-[18%_52%] scale-[1.85]"
+              />
+              <img
+                src="/Dark_Mode.png"
+                alt="CashIQ"
+                className="hidden dark:block w-full h-full object-cover object-[18%_52%] scale-[1.85]"
+              />
             </div>
-            {!collapsed && (
-              <div>
-                <p className="font-bold text-base tracking-tight leading-none">CashIQ</p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">Financial Copilot</p>
-              </div>
-            )}
-          </div>
+          ) : (
+            <div className="flex items-center overflow-hidden">
+              <img
+                src="/Light_Mode.png"
+                alt="CashIQ — Plan • Track • Grow"
+                className="block dark:hidden h-11 w-auto object-contain mix-blend-multiply"
+              />
+              <img
+                src="/Dark_Mode.png"
+                alt="CashIQ — Plan • Track • Grow"
+                className="hidden dark:block h-11 w-auto object-contain rounded-lg"
+              />
+            </div>
+          )}
           <button
             onClick={() => setCollapsed((c) => !c)}
             className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"

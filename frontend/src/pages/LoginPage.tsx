@@ -28,7 +28,7 @@ export const LoginPage: React.FC = () => {
     try {
       const { data } = await api.post("/auth/login", { identifier, password });
       setSession(data.access_token, data.user, data.demo_mode);
-      navigate(data.user.onboarding_completed ? "/" : "/onboarding");
+      navigate(data.user.onboarding_completed ? "/overview" : "/onboarding");
     } catch (err: any) {
       setError(err.response?.data?.detail || "Login failed. Check your credentials.");
     } finally {
@@ -42,7 +42,7 @@ export const LoginPage: React.FC = () => {
     try {
       const { data } = await api.post("/auth/demo-login");
       setSession(data.access_token, data.user, true);
-      navigate("/");
+      navigate("/overview");
     } catch (err: any) {
       setError(err.response?.data?.detail || "Unable to start demo session.");
     } finally {
@@ -60,7 +60,7 @@ export const LoginPage: React.FC = () => {
         demo_name: credential ? undefined : "Google User",
       });
       setSession(data.access_token, data.user, data.demo_mode);
-      navigate(data.user.onboarding_completed ? "/" : "/onboarding");
+      navigate(data.user.onboarding_completed ? "/overview" : "/onboarding");
     } catch (err: any) {
       setError(err.response?.data?.detail || "Google Sign-In failed.");
     } finally {
@@ -71,9 +71,26 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-navy-950 p-4">
       <div className="w-full max-w-md space-y-6">
+        <div>
+          <Link
+            to="/"
+            className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 transition-colors"
+          >
+            ← Back to Home
+          </Link>
+        </div>
         <div className="text-center">
-          <div className="w-12 h-12 rounded-xl bg-slate-900 dark:bg-teal-600 text-white font-bold text-lg flex items-center justify-center mx-auto shadow-sm">
-            CQ
+          <div className="flex justify-center">
+            <img
+              src="/Light_Mode.png"
+              alt="CashIQ — Plan • Track • Grow"
+              className="block dark:hidden h-12 w-auto object-contain mix-blend-multiply"
+            />
+            <img
+              src="/Dark_Mode.png"
+              alt="CashIQ — Plan • Track • Grow"
+              className="hidden dark:block h-12 w-auto object-contain rounded-lg"
+            />
           </div>
           <h1 className="mt-4 text-2xl font-bold tracking-tight">Sign in to CashIQ</h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">

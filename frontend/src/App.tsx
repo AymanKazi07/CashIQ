@@ -7,6 +7,7 @@ import { LoginPage } from "@/pages/LoginPage";
 import { RegisterPage } from "@/pages/RegisterPage";
 import { ForgotPasswordPage } from "@/pages/ForgotPasswordPage";
 import { OnboardingPage } from "@/pages/OnboardingPage";
+import { LandingPage } from "@/pages/LandingPage";
 import { OverviewPage } from "@/pages/OverviewPage";
 import { AccountsPage } from "@/pages/AccountsPage";
 import { StatementUploadPage } from "@/pages/StatementUploadPage";
@@ -30,12 +31,13 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/onboarding" element={<ProtectedRoute><OnboardingPage /></ProtectedRoute>} />
       <Route element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
-        <Route path="/" element={<OverviewPage />} />
+        <Route path="/overview" element={<OverviewPage />} />
         <Route path="/accounts" element={<AccountsPage />} />
         <Route path="/upload-statement" element={<StatementUploadPage />} />
         <Route path="/transactions" element={<TransactionsPage />} />

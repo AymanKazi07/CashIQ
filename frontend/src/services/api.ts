@@ -24,3 +24,20 @@ api.interceptors.response.use(
     return Promise.reject(err);
   }
 );
+
+export const publicApi = {
+  submitFeedback: (payload: {
+    type: "feedback" | "error";
+    name: string;
+    email: string;
+    message: string;
+  }) => api.post<{ status: string; message: string }>("/public/feedback", payload),
+
+  submitContact: (payload: {
+    name: string;
+    contact_number: string;
+    email: string;
+    inquiry_type: string;
+    message: string;
+  }) => api.post<{ status: string; message: string }>("/public/contact", payload),
+};

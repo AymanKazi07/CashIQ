@@ -24,3 +24,6 @@ frontend/.env
 .idea/
 .DS_Store
 Thumbs.db
+
+# Public form submissions
+backend/data/*.csv

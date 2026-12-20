@@ -198,7 +198,7 @@ export const OnboardingPage: React.FC = () => {
                 Skip PAN → Add Bank / Upload PDF
               </Button>
             )}
-            <Button variant="ghost" size="sm" onClick={() => navigate("/")}>Back to Dashboard</Button>
+            <Button variant="ghost" size="sm" onClick={() => navigate("/overview")}>Back to Dashboard</Button>
           </div>
         </div>
 
@@ -469,7 +469,7 @@ export const OnboardingPage: React.FC = () => {
             <div className="space-y-1 text-xs text-slate-600 dark:text-slate-400">
               {syncSummary.map((m, i) => <p key={i}>{m}</p>)}
             </div>
-            <Button onClick={() => navigate("/")}>Open Full Dashboard & Predictions <ArrowRight className="w-4 h-4" /></Button>
+            <Button onClick={() => navigate("/overview")}>Open Full Dashboard & Predictions <ArrowRight className="w-4 h-4" /></Button>
           </Card>
         )}
       </div>

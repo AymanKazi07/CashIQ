@@ -88,7 +88,18 @@ export const RegisterPage: React.FC = () => {
     <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-navy-950 p-4">
       <div className="w-full max-w-md space-y-5">
         <div className="text-center">
-          <div className="w-11 h-11 rounded-xl bg-slate-900 dark:bg-teal-600 text-white font-bold flex items-center justify-center mx-auto">CQ</div>
+          <div className="flex justify-center">
+            <img
+              src="/Light_Mode.png"
+              alt="CashIQ — Plan • Track • Grow"
+              className="block dark:hidden h-12 w-auto object-contain mix-blend-multiply"
+            />
+            <img
+              src="/Dark_Mode.png"
+              alt="CashIQ — Plan • Track • Grow"
+              className="hidden dark:block h-12 w-auto object-contain rounded-lg"
+            />
+          </div>
           <h1 className="mt-3 text-2xl font-bold tracking-tight">Create your CashIQ account</h1>
           <p className="text-sm text-slate-500">Unified Indian personal finance & AI cash-flow intelligence</p>
         </div>

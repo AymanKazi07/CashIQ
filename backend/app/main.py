@@ -9,7 +9,7 @@ from app.database.seed import seed_demo_user
 from app.api import (
     auth, users, pan, banks, accounts, consents, transactions,
     analytics, recurring, health, forecast, simulator, copilot,
-    recommendations, notifications, statements,
+    recommendations, notifications, statements, public_forms,
 )
 
 logging.basicConfig(level=logging.INFO)
@@ -19,6 +19,7 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    public_forms.ensure_data_dir()
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
@@ -49,6 +50,7 @@ for router in [
     consents.router, transactions.router, analytics.router, recurring.router,
     health.router, forecast.router, simulator.router, copilot.router,
     recommendations.router, notifications.router, statements.router,
+    public_forms.router,
 ]:
     app.include_router(router)
 
